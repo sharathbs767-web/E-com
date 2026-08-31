@@ -1,0 +1,23 @@
+replicaCount: 2
+
+image:
+  repository: ecommerceacrdev.azurecr.io/ecommerce
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  host: "dev.ecommerce.example.com"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+config:
+  environment: dev
